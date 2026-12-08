@@ -101,19 +101,24 @@ nav.main-menu a.active::after {
 
 /* ---------- Hero ---------- */
 .hero { padding: 54px 0 8px; text-align: center; }
+/* Paleta do hero conforme a especificação da CSO (v3.4), aplicada só ao
+   escopo do hero para não quebrar o sistema aprovado do restante da
+   página: dark #103D2B · green #164B35 · accent #528C43 · border #DCE5D8 ·
+   text #45594B (bg #F7F6F0 ≈ o cream vigente). */
 .hero h1 {
   font-size: clamp(46px, 5.6vw, 74px); font-weight: 800;
-  line-height: 1.05; letter-spacing: -0.015em; color: var(--deep);
+  line-height: 1.05; letter-spacing: -0.015em; color: #103D2B;
 }
 .hero .curve { display: block; width: min(400px, 72%); height: auto; margin: 12px auto 2px; }
 .hero p.sub {
   font-size: clamp(18px, 2vw, 22px); line-height: 1.5; font-weight: 700;
-  max-width: 640px; margin: 16px auto 8px; color: #33413A;
+  max-width: 640px; margin: 16px auto 8px; color: #45594B;
 }
 .hero p.what {
   font-size: clamp(16.5px, 1.7vw, 19px); line-height: 1.55;
-  max-width: 640px; margin: 0 auto; color: #33413A;
+  max-width: 640px; margin: 0 auto; color: #45594B;
 }
+.hero .btn { background: #164B35; }
 .hero .btn { margin-top: 30px; }
 
 /* ---------- Grade de capacidades (Nível 1) ---------- */
@@ -121,16 +126,19 @@ nav.main-menu a.active::after {
   display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
   max-width: 740px; margin: 32px auto 0; text-align: left;
 }
-/* v3.4: cartões mais compactos — a economia vem do padding e das frases
-   curtas, NUNCA do tamanho das fontes (h3 16,5px / p 14,5px preservados). */
+/* v3.4: cartões compactos com o ÍCONE ACIMA do título (nunca ao lado —
+   libera espaço horizontal e quebra menos linhas). A economia vem do
+   padding e das frases curtas, NUNCA do tamanho das fontes (h3 16,5px /
+   p 14,5px preservados). Sem alturas fixas: cada cartão se adapta ao
+   idioma naturalmente. */
 .cap-card {
-  display: flex; gap: 12px; align-items: flex-start;
-  background: var(--white); border: 1px solid var(--tint-2); border-radius: 18px;
+  display: flex; flex-direction: column; gap: 9px; align-items: flex-start;
+  background: var(--white); border: 1px solid #DCE5D8; border-radius: 18px;
   padding: 15px 17px;
 }
-.cap-card .ic { width: 27px; height: 27px; color: var(--forest); margin-top: 2px; }
-.cap-card h3 { font-size: 16.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
-.cap-card p { font-size: 14.5px; line-height: 1.45; color: #3C4A43; margin-top: 3px; }
+.cap-card .ic { width: 26px; height: 26px; color: #164B35; }
+.cap-card h3 { font-size: 16.5px; font-weight: 800; color: #164B35; line-height: 1.3; }
+.cap-card p { font-size: 14.5px; line-height: 1.45; color: #45594B; margin-top: 3px; }
 
 /* ---------- Bloco de vídeo (Nível 2) — PONTO DE INSERÇÃO PENDENTE ----------
    v3.4: o bloco foi REMOVIDO da página por decisão da CSO (não anunciar um
@@ -138,13 +146,13 @@ nav.main-menu a.active::after {
    pela CEO, inserir aqui o CSS do bloco e o <video> no hero, no ponto
    marcado no HTML (strings video_h/video_sub seguem nos dicionários). */
 .hero-figure { margin: 30px auto 0; max-width: 300px; }
-.hero-figure figcaption { font-size: 14.5px; color: #5A6B60; margin-top: 16px; font-weight: 600; line-height: 1.5; }
+.hero-figure figcaption { font-size: 16.5px; color: #164B35; margin-top: 16px; font-weight: 800; line-height: 1.45; }
 .hero p.tag2 {
   font-size: clamp(17px, 1.8vw, 20.5px); line-height: 1.45;
   font-weight: 800; color: var(--forest);
   max-width: 520px; margin: 0 0 30px;
 }
-.hero-free { margin-top: 15px; font-size: 14.5px; font-weight: 800; color: var(--forest); }
+.hero-free { margin-top: 15px; font-size: 14.5px; font-weight: 800; color: #164B35; }
 .btn {
   display: inline-flex; align-items: center; gap: 12px;
   background: var(--forest); color: var(--white);
@@ -426,6 +434,9 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
   pointer-events: none;
 }
 .sticky-bar.show { transform: translateY(0); pointer-events: auto; }
+/* Especificação CSO (v3.4): o estado escondido é o atributo [hidden] —
+   vence qualquer display das media queries. */
+.sticky-bar[hidden] { display: none !important; }
 .sticky-bar .sb-text { font-size: 14.5px; font-weight: 700; line-height: 1.35; flex: 1; }
 .sticky-bar .sb-btn {
   background: var(--accent); color: var(--deep); font-weight: 800; font-size: 15px;
@@ -436,6 +447,12 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
   cursor: pointer; padding: 6px 4px; flex: none;
 }
 @media (max-width: 860px) { .sticky-bar { display: flex; } }
+@media (max-width: 860px) {
+  /* Compensação (CSO v3.4): com a barra visível, o corpo ganha respiro
+     inferior — altura da barra + safe-area — para o rodapé nunca ficar
+     coberto. */
+  body.has-sticky { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
 
 @media (max-width: 1100px) {
   .liz-card { grid-template-columns: 1fr 1fr; }
@@ -470,7 +487,7 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
   .hero { padding: 38px 0 8px; }
   .hero h1 { font-size: clamp(40px, 11vw, 54px); }
   .cap-grid { gap: 10px; margin-top: 26px; }
-  .cap-card { padding: 12px 12px; gap: 10px; border-radius: 15px; }
+  .cap-card { padding: 12px 12px; gap: 8px; border-radius: 15px; }
   .cap-card .ic { width: 22px; height: 22px; }
   .cap-card h3 { font-size: 15px; }
   .cap-card p { font-size: 13px; }
@@ -527,7 +544,7 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
   <!-- HERO — Nível 1 (5 segundos): modelo visual aprovado pela CEO (v3.3) -->
   <div class="hero wrap">
     <h1 data-i18n="slogan">Where cleaners become CEOs.</h1>
-    <svg class="curve" viewBox="0 0 300 22" aria-hidden="true"><path d="M5 17 C 95 6, 205 4, 295 11" stroke="#548C42" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+    <svg class="curve" viewBox="0 0 300 22" aria-hidden="true"><path d="M5 17 C 95 6, 205 4, 295 11" stroke="#528C43" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
     <p class="sub" data-i18n="hero_sub">Você construiu seu negócio. Agora é hora de fazê-lo crescer.</p>
     <p class="what hero-what" data-i18n="hero_what">Sua empresa de limpeza inteira em um único aplicativo.</p>
     <div class="cap-grid">
@@ -561,7 +578,7 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
       <span data-i18n="hero_cta">Quero conhecer o MALYZ</span>
       <span class="arr" aria-hidden="true">→</span>
     </a>
-    <p class="hero-free" data-i18n="hero_free">Gratuito. Sem compromisso.</p>
+    <p class="hero-free" data-i18n="hero_free">Lista de espera gratuita. Sem compromisso.</p>
     <!-- PONTO DE INSERÇÃO DO VÍDEO (pendente, v3.4): o bloco do comercial foi
          removido da página por decisão da CSO — não anunciar um vídeo que
          ainda não existe. Quando o corte for aprovado pela CEO, inserir
@@ -569,7 +586,7 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
          (strings video_h/video_sub preservadas nos dicionários i18n). -->
     <figure class="hero-figure">
       <div class="phone-static"><img src="assets/app-home.png" alt="Tela inicial do aplicativo MALYZ" loading="lazy"></div>
-      <figcaption data-i18n="home_caption">Sua próxima faxina e o fechamento da semana, na tela inicial do MALYZ.</figcaption>
+      <figcaption data-i18n="home_caption">Sua empresa. Suas regras. Seu futuro.</figcaption>
     </figure>
   </div>
 
@@ -910,11 +927,12 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
   </div>
 </footer>
 
-<!-- Barra fixa de inscrição (só celular): aparece depois que o hero sai da
-     tela E some sempre que um botão principal de cadastro (hero ou meio da
-     página) ou o formulário estiver visível — nunca cobre um CTA nem o
-     form (correção v3.4). Pode ser fechada. -->
-<div class="sticky-bar" id="stickyBar">
+<!-- Barra fixa de inscrição (só celular) — lógica da CSO (v3.4): aparece
+     só depois que a visitante rola ALÉM do CTA principal do hero; some
+     quando o formulário se aproxima e enquanto o botão do meio da página
+     estiver visível (nunca cobre um CTA nem o form). Estado escondido =
+     atributo [hidden]. Pode ser fechada. -->
+<div class="sticky-bar" id="stickyBar" hidden>
   <span class="sb-text" data-i18n="sticky_text">Entre para a lista de espera do MALYZ</span>
   <a class="sb-btn" id="stickyBtn" href="#waitlist" data-cta="/cta/sticky" data-i18n="sticky_btn">Entrar na lista</a>
   <button class="sb-close" id="stickyClose" type="button" aria-label="Fechar">×</button>
@@ -950,22 +968,22 @@ en: {
   hero_sub: "You built your own business. Now it's time to make it grow.",
   hero_tag: "Less paperwork. More money under control. More freedom.",
   hero_what: "Your entire cleaning business in a single app.",
-  hero_free: "Free. No commitment.",
-  cap1_h: "Scheduling & clients",
+  hero_free: "Free waitlist. No commitment.",
+  cap1_h: "Schedule & clients",
   cap1_p: "All your cleanings, organized.",
   cap2_h: "Finances",
   cap2_p: "Your money under control.",
   cap3_h: "Your team",
   cap3_p: "Schedules and payments.",
-  cap4_h: "Ratings",
+  cap4_h: "Client reviews",
   cap4_p: "Know what your clients think.",
-  cap5_h: "Follow your team",
+  cap5_h: "Team updates",
   cap5_p: "Know who arrived and finished.",
   cap6_h: "Liz, your assistant",
   cap6_p: "Help to run your business.",
   video_h: "Meet MALYZ in 60 seconds",
   video_sub: "The film is in production. Join the list and be one of the first to watch it.",
-  home_caption: "Your next cleaning and the week's closing, right on the MALYZ home screen.",
+  home_caption: "Your business. Your rules. Your future.",
   stage_h2: "At every stage of your business.",
   stage1_q: "Work on your own?",
   stage1_p: "Organize your clients, schedules and payments.",
@@ -1102,7 +1120,7 @@ pt: {
   hero_sub: "Você construiu seu negócio. Agora é hora de fazê-lo crescer.",
   hero_tag: "Menos papelada. Mais dinheiro sob controle. Mais liberdade.",
   hero_what: "Sua empresa de limpeza inteira em um único aplicativo.",
-  hero_free: "Gratuito. Sem compromisso.",
+  hero_free: "Lista de espera gratuita. Sem compromisso.",
   cap1_h: "Agenda e clientes",
   cap1_p: "Todas as faxinas organizadas.",
   cap2_h: "Financeiro",
@@ -1117,7 +1135,7 @@ pt: {
   cap6_p: "Ajuda para administrar seu negócio.",
   video_h: "Conheça o MALYZ em 60 segundos",
   video_sub: "O filme está em produção. Entre na lista e seja das primeiras a assistir.",
-  home_caption: "Sua próxima faxina e o fechamento da semana, na tela inicial do MALYZ.",
+  home_caption: "Sua empresa. Suas regras. Seu futuro.",
   stage_h2: "Em qualquer fase do seu negócio.",
   stage1_q: "Trabalha sozinha?",
   stage1_p: "Organize seus clientes, horários e recebimentos.",
@@ -1254,22 +1272,22 @@ es: {
   hero_sub: "Construiste tu propio negocio. Ahora es momento de hacerlo crecer.",
   hero_tag: "Menos papeleo. Más dinero bajo control. Más libertad.",
   hero_what: "Toda tu empresa de limpieza en una sola aplicación.",
-  hero_free: "Gratis. Sin compromiso.",
-  cap1_h: "Agenda y clientas",
+  hero_free: "Lista de espera gratuita. Sin compromiso.",
+  cap1_h: "Agenda y clientes",
   cap1_p: "Todas tus limpiezas organizadas.",
   cap2_h: "Finanzas",
   cap2_p: "Tu dinero bajo control.",
   cap3_h: "Tu equipo",
   cap3_p: "Horarios y pagos.",
-  cap4_h: "Evaluaciones",
+  cap4_h: "Opiniones de clientes",
   cap4_p: "Sabe lo que piensan tus clientas.",
-  cap5_h: "Sigue a tu equipo",
+  cap5_h: "Estado de tu equipo",
   cap5_p: "Sabe quién llegó y terminó.",
   cap6_h: "Liz, tu asistente",
   cap6_p: "Ayuda para administrar tu negocio.",
   video_h: "Conoce MALYZ en 60 segundos",
   video_sub: "La película está en producción. Únete a la lista y sé de las primeras en verla.",
-  home_caption: "Tu próxima limpieza y el cierre de la semana, en la pantalla inicial de MALYZ.",
+  home_caption: "Tu empresa. Tus reglas. Tu futuro.",
   stage_h2: "En cualquier etapa de tu negocio.",
   stage1_q: "¿Trabajas sola?",
   stage1_p: "Organiza tus clientes, horarios y cobros.",
@@ -1500,36 +1518,56 @@ document.querySelectorAll('[data-cta]').forEach(function (a) {
   });
 });
 
-/* Barra fixa (celular): aparece quando o hero sai por completo da tela —
-   e some sempre que QUALQUER botão principal de cadastro (o do hero ou o
-   do meio da página) ou o cartão do formulário estiver visível, mesmo que
-   por 1px: ela nunca cobre um CTA nem o form (correção v3.4 — antes o
-   observador era só da seção da lista, com limiar de 8%, e a barra passava
-   por cima do botão principal). Some também ao fechar. */
+/* Barra fixa (celular) — controlador único, lógica da CSO (v3.4):
+   a barra aparece SOMENTE depois que a visitante rola além do CTA
+   principal do hero (o botão saiu pelo topo da viewport) e some quando
+   o formulário se aproxima (o cartão da lista entra na viewport
+   estendida em 160px) — e, pela regra permanente da casa, também
+   enquanto o botão do meio da página estiver visível: ela nunca cobre
+   um CTA nem o form. O estado escondido é o atributo [hidden]
+   (display:none !important no CSS); ao aparecer, o corpo ganha a
+   classe has-sticky (padding de compensação com safe-area). Fechar
+   dispensa de vez. */
 (function stickyBar() {
   var bar = document.getElementById('stickyBar');
   if (!bar) return;
-  var dismissed = false, heroGone = false;
-  var guardedVisible = new Set();
-  function update() {
-    bar.classList.toggle('show', !dismissed && heroGone && guardedVisible.size === 0);
+  var dismissed = false, pastCta = false, formNear = false, midVisible = false;
+  var hideTimer = null;
+  function shouldShow() {
+    return !dismissed && pastCta && !formNear && !midVisible;
   }
+  function render() {
+    if (shouldShow()) {
+      clearTimeout(hideTimer);
+      if (bar.hidden) bar.hidden = false;
+      requestAnimationFrame(function () { if (shouldShow()) bar.classList.add('show'); });
+      document.body.classList.add('has-sticky');
+    } else {
+      bar.classList.remove('show');
+      document.body.classList.remove('has-sticky');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { if (!shouldShow()) bar.hidden = true; }, 320);
+    }
+  }
+  /* CTA principal: "rolou além" = o botão não intersecta E está acima */
   new IntersectionObserver(function (es) {
-    es.forEach(function (e) { heroGone = !e.isIntersecting; update(); });
-  }, { threshold: 0 }).observe(document.querySelector('.hero'));
-  var guard = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      if (e.isIntersecting) guardedVisible.add(e.target);
-      else guardedVisible.delete(e.target);
-      update();
+      pastCta = !e.isIntersecting && e.boundingClientRect.top < 0;
+      render();
     });
-  }, { threshold: 0 });
-  document.querySelectorAll('.hero .btn, .mid-cta .btn, .wl-card')
-    .forEach(function (el) { guard.observe(el); });
+  }, { threshold: 0 }).observe(document.querySelector('.hero .btn'));
+  /* Formulário se aproximando: 160px antes de entrar já esconde */
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { formNear = e.isIntersecting; render(); });
+  }, { threshold: 0, rootMargin: '0px 0px 160px 0px' })
+    .observe(document.querySelector('.wl-card'));
+  /* Botão do meio da página visível: a barra nunca cobre um CTA */
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { midVisible = e.isIntersecting; render(); });
+  }, { threshold: 0 }).observe(document.querySelector('.mid-cta .btn'));
   document.getElementById('stickyClose').addEventListener('click', function () {
     dismissed = true;
-    bar.classList.remove('show');
-    bar.style.display = 'none';
+    render();
   });
 })();
 
