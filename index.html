@@ -421,6 +421,16 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
   .pain-list { padding: 6px 20px; }
   .trust { padding: 52px 0 64px; }
 }
+
+/* ---------- Margens laterais do .wrap (regra estrutural — NÃO remover) ----------
+   Causa do bug v3.2.1: cada seção declara `padding` shorthand (ex.: .hero
+   { padding: 58px 0 30px; }) DEPOIS de .wrap e com a mesma especificidade,
+   o que zerava o respiro lateral de 24px do .wrap em todas as seções —
+   no celular o conteúdo colava nas bordas (no desktop, o max-width de
+   1240px centralizado mascarava o problema). Estes longhands vêm por
+   último de propósito: vencem qualquer shorthand anterior para
+   padding-left/right sem tocar nos respiros verticais das seções. */
+.wrap { padding-left: 24px; padding-right: 24px; }
 </style>
 </head>
 <body id="top">
