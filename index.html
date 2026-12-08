@@ -118,37 +118,26 @@ nav.main-menu a.active::after {
 
 /* ---------- Grade de capacidades (Nível 1) ---------- */
 .cap-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
   max-width: 740px; margin: 32px auto 0; text-align: left;
 }
+/* v3.4: cartões mais compactos — a economia vem do padding e das frases
+   curtas, NUNCA do tamanho das fontes (h3 16,5px / p 14,5px preservados). */
 .cap-card {
-  display: flex; gap: 14px; align-items: flex-start;
+  display: flex; gap: 12px; align-items: flex-start;
   background: var(--white); border: 1px solid var(--tint-2); border-radius: 18px;
-  padding: 19px 20px;
+  padding: 15px 17px;
 }
 .cap-card .ic { width: 27px; height: 27px; color: var(--forest); margin-top: 2px; }
 .cap-card h3 { font-size: 16.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
 .cap-card p { font-size: 14.5px; line-height: 1.45; color: #3C4A43; margin-top: 3px; }
 
-/* ---------- Bloco de vídeo (Nível 2 — teaser até o filme ficar pronto) ---------- */
-.video-block {
-  display: flex; align-items: center; gap: 18px; text-align: left;
-  max-width: 740px; margin: 34px auto 0;
-  background: linear-gradient(140deg, #1E5B3C 0%, var(--forest) 46%, var(--deep) 100%);
-  border-radius: 24px; padding: 24px 28px; color: var(--white); text-decoration: none;
-  box-shadow: 0 22px 48px rgba(11,53,32,.26);
-  transition: transform .15s ease;
-}
-.video-block:hover { transform: translateY(-2px); }
-.video-block .play {
-  flex: none; width: 58px; height: 58px; border-radius: 50%;
-  background: var(--accent); color: var(--deep);
-  display: flex; align-items: center; justify-content: center;
-}
-.video-block .play svg { width: 26px; height: 26px; margin-left: 3px; }
-.video-block .video-text strong { display: block; font-size: 19px; font-weight: 800; line-height: 1.3; }
-.video-block .video-text span { display: block; font-size: 15px; color: #D9EADD; margin-top: 4px; line-height: 1.45; }
-.hero-figure { margin: 42px auto 0; max-width: 300px; }
+/* ---------- Bloco de vídeo (Nível 2) — PONTO DE INSERÇÃO PENDENTE ----------
+   v3.4: o bloco foi REMOVIDO da página por decisão da CSO (não anunciar um
+   vídeo que ainda não existe). Quando o corte do comercial for aprovado
+   pela CEO, inserir aqui o CSS do bloco e o <video> no hero, no ponto
+   marcado no HTML (strings video_h/video_sub seguem nos dicionários). */
+.hero-figure { margin: 30px auto 0; max-width: 300px; }
 .hero-figure figcaption { font-size: 14.5px; color: #5A6B60; margin-top: 16px; font-weight: 600; line-height: 1.5; }
 .hero p.tag2 {
   font-size: clamp(17px, 1.8vw, 20.5px); line-height: 1.45;
@@ -481,13 +470,10 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
   .hero { padding: 38px 0 8px; }
   .hero h1 { font-size: clamp(40px, 11vw, 54px); }
   .cap-grid { gap: 10px; margin-top: 26px; }
-  .cap-card { padding: 14px 13px; gap: 10px; border-radius: 15px; }
+  .cap-card { padding: 12px 12px; gap: 10px; border-radius: 15px; }
   .cap-card .ic { width: 22px; height: 22px; }
   .cap-card h3 { font-size: 15px; }
   .cap-card p { font-size: 13px; }
-  .video-block { padding: 19px 20px; gap: 14px; border-radius: 20px; }
-  .video-block .play { width: 50px; height: 50px; }
-  .video-block .video-text strong { font-size: 17px; }
   .strip-card { grid-template-columns: 1fr 1fr; padding: 26px 8px; row-gap: 26px; }
   .strip-item + .strip-item { border-left: 0; }
   .strip-item:nth-child(even) { border-left: 1px solid var(--tint-2); }
@@ -547,27 +533,27 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
     <div class="cap-grid">
       <div class="cap-card">
         <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-        <div><h3 data-i18n="cap1_h">Agenda e clientes</h3><p data-i18n="cap1_p">Faxinas, clientes e horários num lugar só</p></div>
+        <div><h3 data-i18n="cap1_h">Agenda e clientes</h3><p data-i18n="cap1_p">Todas as faxinas organizadas.</p></div>
       </div>
       <div class="cap-card">
         <svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
-        <div><h3 data-i18n="cap2_h">Controle financeiro</h3><p data-i18n="cap2_p">Recebimentos e fechamento da semana ao centavo</p></div>
+        <div><h3 data-i18n="cap2_h">Financeiro</h3><p data-i18n="cap2_p">Seu dinheiro sob controle.</p></div>
       </div>
       <div class="cap-card">
         <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2.3.3 3.6 1.9 4 4.3"/></svg>
-        <div><h3 data-i18n="cap3_h">Gestão da equipe</h3><p data-i18n="cap3_p">Escalas, funções e pagamentos da equipe</p></div>
+        <div><h3 data-i18n="cap3_h">Sua equipe</h3><p data-i18n="cap3_p">Escalas e pagamentos.</p></div>
       </div>
       <div class="cap-card">
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8L12 3.6z"/></svg>
-        <div><h3 data-i18n="cap4_h">Avaliações das clientes</h3><p data-i18n="cap4_p">A nota das clientes em cada faxina</p></div>
+        <div><h3 data-i18n="cap4_h">Avaliações</h3><p data-i18n="cap4_p">Saiba o que suas clientes acham.</p></div>
       </div>
       <div class="cap-card">
         <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-        <div><h3 data-i18n="cap5_h">Status da equipe</h3><p data-i18n="cap5_p">a caminho · chegou · terminou</p></div>
+        <div><h3 data-i18n="cap5_h">Acompanhe sua equipe</h3><p data-i18n="cap5_p">Saiba quem chegou e terminou.</p></div>
       </div>
       <div class="cap-card">
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/><path d="M18.8 15.8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
-        <div><h3 data-i18n="cap6_h">Liz, sua assistente</h3><p data-i18n="cap6_p">Sua assistente pessoal dentro do app</p></div>
+        <div><h3 data-i18n="cap6_h">Liz, sua assistente</h3><p data-i18n="cap6_p">Ajuda para administrar seu negócio.</p></div>
       </div>
     </div>
     <a class="btn" href="#waitlist">
@@ -575,15 +561,12 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
       <span data-i18n="hero_cta">Quero conhecer o MALYZ</span>
       <span class="arr" aria-hidden="true">→</span>
     </a>
-    <p class="hero-free" data-i18n="hero_free">Lista de espera gratuita. Sem compromisso.</p>
-    <!-- Bloco de vídeo — Nível 2. TEASER: o filme do comercial está em produção
-         (comercial-stage1, exports/ vazio em 08/12). Quando o corte for aprovado,
-         trocar este <a> por <video controls preload="none"> com o arquivo final.
-         Nunca deixar como botão morto. -->
-    <a class="video-block" href="#waitlist" id="videoBlock">
-      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>
-      <span class="video-text"><strong data-i18n="video_h">Conheça o MALYZ em 60 segundos</strong><span data-i18n="video_sub">O filme está em produção. Entre na lista e seja das primeiras a assistir.</span></span>
-    </a>
+    <p class="hero-free" data-i18n="hero_free">Gratuito. Sem compromisso.</p>
+    <!-- PONTO DE INSERÇÃO DO VÍDEO (pendente, v3.4): o bloco do comercial foi
+         removido da página por decisão da CSO — não anunciar um vídeo que
+         ainda não existe. Quando o corte for aprovado pela CEO, inserir
+         AQUI o <video controls preload="none"> com o arquivo final
+         (strings video_h/video_sub preservadas nos dicionários i18n). -->
     <figure class="hero-figure">
       <div class="phone-static"><img src="assets/app-home.png" alt="Tela inicial do aplicativo MALYZ" loading="lazy"></div>
       <figcaption data-i18n="home_caption">Sua próxima faxina e o fechamento da semana, na tela inicial do MALYZ.</figcaption>
@@ -672,8 +655,8 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
           <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/><path d="M18.8 15.8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
           <span data-i18n="liz_eyebrow">Conheça a Liz</span>
         </span>
-        <h2 data-i18n="liz_h2">Sua assistente pessoal. Seu braço direito.</h2>
-        <p class="liz-lead" data-i18n="liz_lead">Você cuida do seu negócio. A Liz ajuda você a organizar sua rotina.</p>
+        <h2 data-i18n="liz_h2">Sua empresa inteira, a uma pergunta de distância.</h2>
+        <p class="liz-lead" data-i18n="liz_lead">Nada de procurar recado em conversa, conta em caderno ou horário na memória: a Liz responde na hora com os dados reais da sua empresa — sua agenda, quem vai trabalhar, quanto já entrou e quanto ainda falta receber.</p>
         <p class="liz-closing" data-i18n="liz_closing">Menos preocupação. Mais controle. Mais liberdade.</p>
       </div>
       <div>
@@ -927,8 +910,10 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
   </div>
 </footer>
 
-<!-- Barra fixa de inscrição (só celular): aparece depois do hero, some quando
-     o formulário está na tela (nunca cobre o botão dele) e pode ser fechada. -->
+<!-- Barra fixa de inscrição (só celular): aparece depois que o hero sai da
+     tela E some sempre que um botão principal de cadastro (hero ou meio da
+     página) ou o formulário estiver visível — nunca cobre um CTA nem o
+     form (correção v3.4). Pode ser fechada. -->
 <div class="sticky-bar" id="stickyBar">
   <span class="sb-text" data-i18n="sticky_text">Entre para a lista de espera do MALYZ</span>
   <a class="sb-btn" id="stickyBtn" href="#waitlist" data-cta="/cta/sticky" data-i18n="sticky_btn">Entrar na lista</a>
@@ -949,6 +934,9 @@ const BUSINESS_LIVE = false;
 if (BUSINESS_LIVE) document.getElementById('businessInfo').hidden = false;
 
 /* ================= MALYZ — i18n + waitlist ================= */
+/* Nota v3.4: as chaves video_h/video_sub seguem nos 3 dicionários de
+   propósito — são as strings do bloco do comercial, removido da página
+   até o filme existir (ponto de inserção marcado no hero). */
 const I18N = {
 en: {
   meta_title: "MALYZ | Cleaning Business App — Where cleaners become CEOs.",
@@ -962,19 +950,19 @@ en: {
   hero_sub: "You built your own business. Now it's time to make it grow.",
   hero_tag: "Less paperwork. More money under control. More freedom.",
   hero_what: "Your entire cleaning business in a single app.",
-  hero_free: "Free waitlist. No commitment.",
+  hero_free: "Free. No commitment.",
   cap1_h: "Scheduling & clients",
-  cap1_p: "Cleanings, clients and times in one place",
-  cap2_h: "Financial control",
-  cap2_p: "Payments received and a weekly closing to the cent",
-  cap3_h: "Team management",
-  cap3_p: "Schedules, roles and team payments",
-  cap4_h: "Client ratings",
-  cap4_p: "Your clients' rating on every cleaning",
-  cap5_h: "Team status",
-  cap5_p: "on the way · arrived · finished",
+  cap1_p: "All your cleanings, organized.",
+  cap2_h: "Finances",
+  cap2_p: "Your money under control.",
+  cap3_h: "Your team",
+  cap3_p: "Schedules and payments.",
+  cap4_h: "Ratings",
+  cap4_p: "Know what your clients think.",
+  cap5_h: "Follow your team",
+  cap5_p: "Know who arrived and finished.",
   cap6_h: "Liz, your assistant",
-  cap6_p: "Your personal assistant inside the app",
+  cap6_p: "Help to run your business.",
   video_h: "Meet MALYZ in 60 seconds",
   video_sub: "The film is in production. Join the list and be one of the first to watch it.",
   home_caption: "Your next cleaning and the week's closing, right on the MALYZ home screen.",
@@ -1074,8 +1062,8 @@ en: {
   desire4: "Have more time for you and your family.",
   desire_bridge: "Your business grew. The way you run it can grow too.",
   liz_eyebrow: "Meet Liz",
-  liz_h2: "Your personal assistant. Your right hand.",
-  liz_lead: "You take care of your business. Liz helps you keep your routine organized.",
+  liz_h2: "Your whole business, one question away.",
+  liz_lead: "No more digging through chats, notebooks and memory: Liz answers right away with your company's real data — your schedule, who's working, how much already came in and how much is still to come.",
   liz_q1: "“What's my next cleaning?”",
   liz_q2: "“How much am I still owed?”",
   liz_q3: "“Who's working with me tomorrow?”",
@@ -1114,19 +1102,19 @@ pt: {
   hero_sub: "Você construiu seu negócio. Agora é hora de fazê-lo crescer.",
   hero_tag: "Menos papelada. Mais dinheiro sob controle. Mais liberdade.",
   hero_what: "Sua empresa de limpeza inteira em um único aplicativo.",
-  hero_free: "Lista de espera gratuita. Sem compromisso.",
+  hero_free: "Gratuito. Sem compromisso.",
   cap1_h: "Agenda e clientes",
-  cap1_p: "Faxinas, clientes e horários num lugar só",
-  cap2_h: "Controle financeiro",
-  cap2_p: "Recebimentos e fechamento da semana ao centavo",
-  cap3_h: "Gestão da equipe",
-  cap3_p: "Escalas, funções e pagamentos da equipe",
-  cap4_h: "Avaliações das clientes",
-  cap4_p: "A nota das clientes em cada faxina",
-  cap5_h: "Status da equipe",
-  cap5_p: "a caminho · chegou · terminou",
+  cap1_p: "Todas as faxinas organizadas.",
+  cap2_h: "Financeiro",
+  cap2_p: "Seu dinheiro sob controle.",
+  cap3_h: "Sua equipe",
+  cap3_p: "Escalas e pagamentos.",
+  cap4_h: "Avaliações",
+  cap4_p: "Saiba o que suas clientes acham.",
+  cap5_h: "Acompanhe sua equipe",
+  cap5_p: "Saiba quem chegou e terminou.",
   cap6_h: "Liz, sua assistente",
-  cap6_p: "Sua assistente pessoal dentro do app",
+  cap6_p: "Ajuda para administrar seu negócio.",
   video_h: "Conheça o MALYZ em 60 segundos",
   video_sub: "O filme está em produção. Entre na lista e seja das primeiras a assistir.",
   home_caption: "Sua próxima faxina e o fechamento da semana, na tela inicial do MALYZ.",
@@ -1226,8 +1214,8 @@ pt: {
   desire4: "Ter mais tempo para você e sua família.",
   desire_bridge: "Sua empresa cresceu. Sua forma de administrá-la também pode crescer.",
   liz_eyebrow: "Conheça a Liz",
-  liz_h2: "Sua assistente pessoal. Seu braço direito.",
-  liz_lead: "Você cuida do seu negócio. A Liz ajuda você a organizar sua rotina.",
+  liz_h2: "Sua empresa inteira, a uma pergunta de distância.",
+  liz_lead: "Nada de procurar recado em conversa, conta em caderno ou horário na memória: a Liz responde na hora com os dados reais da sua empresa — sua agenda, quem vai trabalhar, quanto já entrou e quanto ainda falta receber.",
   liz_q1: "“Qual é minha próxima faxina?”",
   liz_q2: "“Quanto ainda tenho para receber?”",
   liz_q3: "“Quem vai trabalhar comigo amanhã?”",
@@ -1266,19 +1254,19 @@ es: {
   hero_sub: "Construiste tu propio negocio. Ahora es momento de hacerlo crecer.",
   hero_tag: "Menos papeleo. Más dinero bajo control. Más libertad.",
   hero_what: "Toda tu empresa de limpieza en una sola aplicación.",
-  hero_free: "Lista de espera gratuita. Sin compromiso.",
+  hero_free: "Gratis. Sin compromiso.",
   cap1_h: "Agenda y clientas",
-  cap1_p: "Limpiezas, clientas y horarios en un solo lugar",
-  cap2_h: "Control financiero",
-  cap2_p: "Cobros y el cierre de la semana al centavo",
-  cap3_h: "Gestión del equipo",
-  cap3_p: "Horarios, funciones y pagos del equipo",
-  cap4_h: "Evaluación de las clientas",
-  cap4_p: "La nota de las clientas en cada limpieza",
-  cap5_h: "Estado del equipo",
-  cap5_p: "en camino · llegó · terminó",
+  cap1_p: "Todas tus limpiezas organizadas.",
+  cap2_h: "Finanzas",
+  cap2_p: "Tu dinero bajo control.",
+  cap3_h: "Tu equipo",
+  cap3_p: "Horarios y pagos.",
+  cap4_h: "Evaluaciones",
+  cap4_p: "Sabe lo que piensan tus clientas.",
+  cap5_h: "Sigue a tu equipo",
+  cap5_p: "Sabe quién llegó y terminó.",
   cap6_h: "Liz, tu asistente",
-  cap6_p: "Tu asistente personal dentro de la app",
+  cap6_p: "Ayuda para administrar tu negocio.",
   video_h: "Conoce MALYZ en 60 segundos",
   video_sub: "La película está en producción. Únete a la lista y sé de las primeras en verla.",
   home_caption: "Tu próxima limpieza y el cierre de la semana, en la pantalla inicial de MALYZ.",
@@ -1378,8 +1366,8 @@ es: {
   desire4: "Tener más tiempo para ti y tu familia.",
   desire_bridge: "Tu empresa creció. Tu forma de administrarla también puede crecer.",
   liz_eyebrow: "Conoce a Liz",
-  liz_h2: "Tu asistente personal. Tu mano derecha.",
-  liz_lead: "Tú cuidas de tu negocio. Liz te ayuda a organizar tu rutina.",
+  liz_h2: "Toda tu empresa, a una pregunta de distancia.",
+  liz_lead: "Sin buscar mensajes en chats, cuentas en cuadernos ni horarios de memoria: Liz responde al instante con los datos reales de tu empresa — tu agenda, quién trabaja, cuánto ya entró y cuánto falta por cobrar.",
   liz_q1: "“¿Cuál es mi próxima limpieza?”",
   liz_q2: "“¿Cuánto me falta cobrar?”",
   liz_q3: "“¿Quién trabaja conmigo mañana?”",
@@ -1512,19 +1500,32 @@ document.querySelectorAll('[data-cta]').forEach(function (a) {
   });
 });
 
-/* Barra fixa (celular): aparece quando o hero sai da tela; some quando a
-   seção do formulário entra (nunca cobre o botão do formulário) e ao fechar. */
+/* Barra fixa (celular): aparece quando o hero sai por completo da tela —
+   e some sempre que QUALQUER botão principal de cadastro (o do hero ou o
+   do meio da página) ou o cartão do formulário estiver visível, mesmo que
+   por 1px: ela nunca cobre um CTA nem o form (correção v3.4 — antes o
+   observador era só da seção da lista, com limiar de 8%, e a barra passava
+   por cima do botão principal). Some também ao fechar. */
 (function stickyBar() {
   var bar = document.getElementById('stickyBar');
   if (!bar) return;
-  var dismissed = false, heroOut = false, wlIn = false;
-  function update() { bar.classList.toggle('show', !dismissed && heroOut && !wlIn); }
+  var dismissed = false, heroGone = false;
+  var guardedVisible = new Set();
+  function update() {
+    bar.classList.toggle('show', !dismissed && heroGone && guardedVisible.size === 0);
+  }
   new IntersectionObserver(function (es) {
-    es.forEach(function (e) { heroOut = !e.isIntersecting; update(); });
-  }, { threshold: 0.12 }).observe(document.querySelector('.hero'));
-  new IntersectionObserver(function (es) {
-    es.forEach(function (e) { wlIn = e.isIntersecting; update(); });
-  }, { threshold: 0.08 }).observe(document.getElementById('waitlist'));
+    es.forEach(function (e) { heroGone = !e.isIntersecting; update(); });
+  }, { threshold: 0 }).observe(document.querySelector('.hero'));
+  var guard = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) guardedVisible.add(e.target);
+      else guardedVisible.delete(e.target);
+      update();
+    });
+  }, { threshold: 0 });
+  document.querySelectorAll('.hero .btn, .mid-cta .btn, .wl-card')
+    .forEach(function (el) { guard.observe(el); });
   document.getElementById('stickyClose').addEventListener('click', function () {
     dismissed = true;
     bar.classList.remove('show');
