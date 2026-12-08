@@ -139,6 +139,11 @@ nav.main-menu a.active::after {
 .cap-card .ic { width: 26px; height: 26px; color: #164B35; }
 .cap-card h3 { font-size: 16.5px; font-weight: 800; color: #164B35; line-height: 1.3; }
 .cap-card p { font-size: 14.5px; line-height: 1.45; color: #45594B; margin-top: 3px; }
+/* v3.5: o 7º cartão (GPS, ordem direta da CEO — só na PRÉVIA; a
+   publicação pública dele é condicionada à comprovação operacional
+   do GPS, ver COMPARATIVO-E-ACEITE.md) ocupa a linha inteira da
+   grade, mantendo o mesmo sistema visual dos demais. */
+.cap-card--wide { grid-column: 1 / -1; }
 
 /* ---------- Bloco de vídeo (Nível 2) — PONTO DE INSERÇÃO PENDENTE ----------
    v3.4: o bloco foi REMOVIDO da página por decisão da CSO (não anunciar um
@@ -257,13 +262,19 @@ nav.main-menu a.active::after {
 }
 .liz-card .eyebrow { font-size: 14px; }
 .liz-card .eyebrow .ic { width: 26px; height: 26px; }
+/* v3.5: a moldura ganha uma faixa superior de 44px — a Dynamic Island
+   (topo 13px + 18px de altura = fim aos 31px) fica INTEIRA dentro da
+   faixa preta da moldura, e a captura real começa aos 44px: o nome
+   MALYZ no topo da tela do app fica totalmente visível (antes a ilha
+   cobria parte do nome). Só a moldura muda — a captura é a real,
+   sem nenhum retoque na interface do app. */
 .phone-static {
   position: relative; width: 248px; max-width: 100%; margin: 0 auto;
-  background: #0D120E; border-radius: 44px; padding: 10px;
+  background: #0D120E; border-radius: 44px; padding: 44px 10px 10px;
   box-shadow: 0 26px 54px rgba(11,53,32,.30), 0 6px 16px rgba(11,53,32,.22);
 }
 .phone-static::before {
-  content: ""; position: absolute; top: 21px; left: 50%; transform: translateX(-50%);
+  content: ""; position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
   width: 64px; height: 18px; border-radius: 999px; background: #0D120E; z-index: 3;
 }
 .phone-static img { display: block; width: 100%; border-radius: 35px; position: relative; z-index: 1; }
@@ -572,6 +583,15 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/><path d="M18.8 15.8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
         <div><h3 data-i18n="cap6_h">Liz, sua assistente</h3><p data-i18n="cap6_p">Ajuda para administrar seu negócio.</p></div>
       </div>
+      <!-- CARTÃO GPS (v3.5) — ORDEM DIRETA DA CEO, SOMENTE NA PRÉVIA:
+           a publicação pública deste cartão é CONDICIONADA à
+           comprovação operacional do GPS (ver COMPARATIVO-E-ACEITE.md
+           e o item 3.3 do checklist de lançamento). Não remover esta
+           nota sem a prova existir. -->
+      <div class="cap-card cap-card--wide">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 21.5s-6.8-5.6-6.8-11A6.8 6.8 0 0 1 12 3.7a6.8 6.8 0 0 1 6.8 6.8c0 5.4-6.8 11-6.8 11z"/><circle cx="12" cy="10.3" r="2.5"/></svg>
+        <div><h3 data-i18n="cap7_h">Localização das suas helpers ao vivo</h3><p data-i18n="cap7_p">Acompanhe sua equipe pelo mapa, onde estiver.</p></div>
+      </div>
     </div>
     <a class="btn" href="#waitlist">
       <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
@@ -834,9 +854,9 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
           </div>
           <div class="field">
             <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2.3.3 3.6 1.9 4 4.3"/></svg>
-            <label class="sr-only" for="fTeam" data-i18n="f_team">Qual é o tamanho da sua equipe? *</label>
+            <label class="sr-only" for="fTeam" data-i18n="f_team">Quantas pessoas trabalham com você? *</label>
             <select id="fTeam" name="team_size" required>
-              <option value="" disabled selected data-i18n="f_team_ph">Tamanho da sua equipe</option>
+              <option value="" disabled selected data-i18n="f_team_ph">Quantas pessoas trabalham com você?</option>
               <option value="Solo (just me)" data-i18n="team_solo">Trabalho sozinha</option>
               <option value="1-5 helpers" data-i18n="team_15">1–5 helpers</option>
               <option value="6-10 helpers" data-i18n="team_610">6–10 helpers</option>
@@ -855,7 +875,7 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
           <input type="hidden" name="utm_campaign" id="utmCampaign">
           <input type="hidden" name="referrer" id="referrerField">
           <button type="submit" class="wl-submit" id="submitBtn">
-            <span data-i18n="f_submit">Quero entrar na lista de espera</span>
+            <span data-i18n="f_submit">Quero entrar na lista</span>
             <span aria-hidden="true">→</span>
           </button>
           <div class="consent">
@@ -981,6 +1001,8 @@ en: {
   cap5_p: "Know who arrived and finished.",
   cap6_h: "Liz, your assistant",
   cap6_p: "Help to run your business.",
+  cap7_h: "Live location of your helpers",
+  cap7_p: "Follow your team on the map, wherever you are.",
   video_h: "Meet MALYZ in 60 seconds",
   video_sub: "The film is in production. Join the list and be one of the first to watch it.",
   home_caption: "Your business. Your rules. Your future.",
@@ -1034,9 +1056,9 @@ en: {
   f_email: "Email address *",
   ph_email: "Your email",
   f_lang: "Preferred language *",
-  f_team: "How big is your team? *",
-  f_team_ph: "Team size",
-  team_solo: "Just me",
+  f_team: "How many people work with you? *",
+  f_team_ph: "How many people work with you?",
+  team_solo: "I work alone",
   team_15: "1–5 helpers",
   team_610: "6–10 helpers",
   team_1115: "11–15 helpers",
@@ -1045,7 +1067,7 @@ en: {
   team_30p: "30+ helpers",
   f_consent: "Email me about the MALYZ launch and product news.",
   f_privacy_link: "Privacy Policy",
-  f_submit: "I want to join the waitlist",
+  f_submit: "Join the waitlist",
   wl_micro: "We'll only email you about the MALYZ launch. No spam, ever. Unsubscribe anytime.",
   trust1_h: "Your data, protected",
   trust1_p: "Privacy and security come first.",
@@ -1133,6 +1155,8 @@ pt: {
   cap5_p: "Saiba quem chegou e terminou.",
   cap6_h: "Liz, sua assistente",
   cap6_p: "Ajuda para administrar seu negócio.",
+  cap7_h: "Localização das suas helpers ao vivo",
+  cap7_p: "Acompanhe sua equipe pelo mapa, onde estiver.",
   video_h: "Conheça o MALYZ em 60 segundos",
   video_sub: "O filme está em produção. Entre na lista e seja das primeiras a assistir.",
   home_caption: "Sua empresa. Suas regras. Seu futuro.",
@@ -1186,8 +1210,8 @@ pt: {
   f_email: "E-mail *",
   ph_email: "Seu e-mail",
   f_lang: "Idioma preferido *",
-  f_team: "Qual é o tamanho da sua equipe? *",
-  f_team_ph: "Tamanho da sua equipe",
+  f_team: "Quantas pessoas trabalham com você? *",
+  f_team_ph: "Quantas pessoas trabalham com você?",
   team_solo: "Trabalho sozinha",
   team_15: "1–5 helpers",
   team_610: "6–10 helpers",
@@ -1197,7 +1221,7 @@ pt: {
   team_30p: "Mais de 30 helpers",
   f_consent: "Quero receber e-mails sobre o lançamento do MALYZ e novidades do produto.",
   f_privacy_link: "Política de Privacidade",
-  f_submit: "Quero entrar na lista de espera",
+  f_submit: "Quero entrar na lista",
   wl_micro: "Só vamos te escrever sobre o lançamento do MALYZ. Nada de spam. Cancele quando quiser.",
   trust1_h: "Seus dados protegidos",
   trust1_p: "Privacidade e segurança em primeiro lugar.",
@@ -1285,6 +1309,8 @@ es: {
   cap5_p: "Sabe quién llegó y terminó.",
   cap6_h: "Liz, tu asistente",
   cap6_p: "Ayuda para administrar tu negocio.",
+  cap7_h: "Ubicación de tus helpers en vivo",
+  cap7_p: "Sigue a tu equipo en el mapa, donde estés.",
   video_h: "Conoce MALYZ en 60 segundos",
   video_sub: "La película está en producción. Únete a la lista y sé de las primeras en verla.",
   home_caption: "Tu empresa. Tus reglas. Tu futuro.",
@@ -1338,8 +1364,8 @@ es: {
   f_email: "Correo electrónico *",
   ph_email: "Tu correo electrónico",
   f_lang: "Idioma preferido *",
-  f_team: "¿Qué tan grande es tu equipo? *",
-  f_team_ph: "Tamaño de tu equipo",
+  f_team: "¿Cuántas personas trabajan contigo? *",
+  f_team_ph: "¿Cuántas personas trabajan contigo?",
   team_solo: "Trabajo sola",
   team_15: "1–5 helpers",
   team_610: "6–10 helpers",
@@ -1349,7 +1375,7 @@ es: {
   team_30p: "Más de 30 helpers",
   f_consent: "Quiero recibir correos sobre el lanzamiento de MALYZ y novedades del producto.",
   f_privacy_link: "Política de Privacidad",
-  f_submit: "Quiero unirme a la lista de espera",
+  f_submit: "Quiero entrar en la lista",
   wl_micro: "Solo te escribiremos sobre el lanzamiento de MALYZ. Nada de spam. Cancela cuando quieras.",
   trust1_h: "Tus datos protegidos",
   trust1_p: "Privacidad y seguridad en primer lugar.",
