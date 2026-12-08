@@ -139,11 +139,22 @@ nav.main-menu a.active::after {
 .cap-card .ic { width: 26px; height: 26px; color: #164B35; }
 .cap-card h3 { font-size: 16.5px; font-weight: 800; color: #164B35; line-height: 1.3; }
 .cap-card p { font-size: 14.5px; line-height: 1.45; color: #45594B; margin-top: 3px; }
-/* v3.5: o 7º cartão (GPS, ordem direta da CEO — só na PRÉVIA; a
-   publicação pública dele é condicionada à comprovação operacional
-   do GPS, ver COMPARATIVO-E-ACEITE.md) ocupa a linha inteira da
-   grade, mantendo o mesmo sistema visual dos demais. */
-.cap-card--wide { grid-column: 1 / -1; }
+/* v3.5 FINAL: cartão exclusivo da Liz — largura total da grade, fundo
+   #E4EDDF e borda #CEDFC8 (especificação da CEO). Mesmo sistema visual
+   dos cartões da grade: ícone acima, sem alturas fixas. */
+.liz-hero-card {
+  max-width: 740px; margin: 12px auto 0; text-align: left;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
+  background: #E4EDDF; border: 1px solid #CEDFC8; border-radius: 18px;
+  padding: 15px 17px;
+}
+.liz-hero-card .ic { width: 26px; height: 26px; color: #164B35; }
+.liz-hero-eyebrow {
+  font-size: 13px; font-weight: 800; letter-spacing: .12em;
+  text-transform: uppercase; color: #548C42;
+}
+.liz-hero-card h3 { font-size: 19.5px; font-weight: 800; color: #164B35; line-height: 1.3; }
+.liz-hero-card p { font-size: 14.5px; line-height: 1.45; color: #45594B; }
 
 /* ---------- Bloco de vídeo (Nível 2) — PONTO DE INSERÇÃO PENDENTE ----------
    v3.4: o bloco foi REMOVIDO da página por decisão da CSO (não anunciar um
@@ -502,6 +513,10 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
   .cap-card .ic { width: 22px; height: 22px; }
   .cap-card h3 { font-size: 15px; }
   .cap-card p { font-size: 13px; }
+  .liz-hero-card { padding: 12px; gap: 5px; border-radius: 15px; margin-top: 10px; }
+  .liz-hero-card .ic { width: 22px; height: 22px; }
+  .liz-hero-card h3 { font-size: 17px; }
+  .liz-hero-card p { font-size: 13px; }
   .strip-card { grid-template-columns: 1fr 1fr; padding: 26px 8px; row-gap: 26px; }
   .strip-item + .strip-item { border-left: 0; }
   .strip-item:nth-child(even) { border-left: 1px solid var(--tint-2); }
@@ -575,23 +590,27 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8L12 3.6z"/></svg>
         <div><h3 data-i18n="cap4_h">Avaliações</h3><p data-i18n="cap4_p">Saiba o que suas clientes acham.</p></div>
       </div>
+      <!-- CARTÕES GPS E TRADUÇÃO (v3.5 FINAL) — ORDEM DIRETA DA CEO,
+           SOMENTE NA PRÉVIA: a publicação pública DESTES DOIS cartões
+           é CONDICIONADA à comprovação operacional de CADA função
+           (GPS e tradução, separadamente) — ver COMPARATIVO-E-ACEITE.md
+           e o item 3.3 do checklist de lançamento. Não remover esta
+           nota sem as provas existirem. -->
       <div class="cap-card">
-        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-        <div><h3 data-i18n="cap5_h">Acompanhe sua equipe</h3><p data-i18n="cap5_p">Saiba quem chegou e terminou.</p></div>
-      </div>
-      <div class="cap-card">
-        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/><path d="M18.8 15.8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
-        <div><h3 data-i18n="cap6_h">Liz, sua assistente</h3><p data-i18n="cap6_p">Ajuda para administrar seu negócio.</p></div>
-      </div>
-      <!-- CARTÃO GPS (v3.5) — ORDEM DIRETA DA CEO, SOMENTE NA PRÉVIA:
-           a publicação pública deste cartão é CONDICIONADA à
-           comprovação operacional do GPS (ver COMPARATIVO-E-ACEITE.md
-           e o item 3.3 do checklist de lançamento). Não remover esta
-           nota sem a prova existir. -->
-      <div class="cap-card cap-card--wide">
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 21.5s-6.8-5.6-6.8-11A6.8 6.8 0 0 1 12 3.7a6.8 6.8 0 0 1 6.8 6.8c0 5.4-6.8 11-6.8 11z"/><circle cx="12" cy="10.3" r="2.5"/></svg>
-        <div><h3 data-i18n="cap7_h">Localização das suas helpers ao vivo</h3><p data-i18n="cap7_p">Acompanhe sua equipe pelo mapa, onde estiver.</p></div>
+        <div><h3 data-i18n="cap5_h">Localização das suas helpers ao vivo</h3><p data-i18n="cap5_p">Acompanhe sua equipe pelo mapa.</p></div>
       </div>
+      <div class="cap-card">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5h9M8.5 3.5v2c0 3.6-2.1 6.9-4.7 8.7M5.8 8.2c1 2.3 3 4.4 5.4 5.6"/><path d="M12.5 21l4.2-9.5L20.9 21M13.9 17.2h5.4"/></svg>
+        <div><h3 data-i18n="cap6_h">Tradução integrada</h3><p data-i18n="cap6_p">Converse com suas clientes em outro idioma.</p></div>
+      </div>
+    </div>
+    <!-- LIZ — cartão exclusivo em largura total (v3.5 FINAL, especificação da CEO) -->
+    <div class="liz-hero-card">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/><path d="M18.8 15.8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
+      <span class="liz-hero-eyebrow" data-i18n="lizcard_eyebrow">Conheça a Liz.</span>
+      <h3 data-i18n="lizcard_h">Sua empresa inteira, a uma pergunta de distância.</h3>
+      <p data-i18n="lizcard_p">Sua assistente inteligente para administrar seu negócio.</p>
     </div>
     <a class="btn" href="#waitlist">
       <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
@@ -824,9 +843,9 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
   <section class="waitlist wrap" id="waitlist">
     <div class="wl-card">
       <div class="wl-left">
-        <h2 data-i18n="wl_h2">Seja uma das primeiras a conhecer o MALYZ</h2>
+        <h2 data-i18n="wl_h2">Faça parte do futuro das empresas de limpeza.</h2>
         <svg class="curve" viewBox="0 0 300 22" aria-hidden="true"><path d="M5 17 C 95 6, 205 4, 295 11" stroke="#B9E58C" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
-        <p data-i18n="wl_lead">Entre na lista de espera e receba em primeira mão as novidades, testes e o lançamento.</p>
+        <p data-i18n="wl_lead">Entre na lista de espera e seja uma das primeiras a conhecer o MALYZ.</p>
         <p class="wl-join" data-i18n="wl_join">Quero fazer parte dessa transformação</p>
       </div>
       <div class="wl-form">
@@ -991,18 +1010,19 @@ en: {
   hero_free: "Free waitlist. No commitment.",
   cap1_h: "Schedule & clients",
   cap1_p: "All your cleanings, organized.",
-  cap2_h: "Finances",
+  cap2_h: "Financial control",
   cap2_p: "Your money under control.",
-  cap3_h: "Your team",
+  cap3_h: "Team management",
   cap3_p: "Schedules and payments.",
   cap4_h: "Client reviews",
-  cap4_p: "Know what your clients think.",
-  cap5_h: "Team updates",
-  cap5_p: "Know who arrived and finished.",
-  cap6_h: "Liz, your assistant",
-  cap6_p: "Help to run your business.",
-  cap7_h: "Live location of your helpers",
-  cap7_p: "Follow your team on the map, wherever you are.",
+  cap4_p: "Track the quality of your cleanings.",
+  cap5_h: "Live location of your helpers",
+  cap5_p: "Follow your team on the map.",
+  cap6_h: "Integrated translation",
+  cap6_p: "Talk to your clients in another language.",
+  lizcard_eyebrow: "Meet Liz.",
+  lizcard_h: "Your whole business, one question away.",
+  lizcard_p: "Your smart assistant to run your business.",
   video_h: "Meet MALYZ in 60 seconds",
   video_sub: "The film is in production. Join the list and be one of the first to watch it.",
   home_caption: "Your business. Your rules. Your future.",
@@ -1049,8 +1069,8 @@ en: {
   how2_p: "She surfaces what needs your attention, right on time.",
   how3_h: "Close the week knowing exactly what you earned",
   how3_p: "What came in, what's still missing and what goes to your team — to the cent.",
-  wl_h2: "Be one of the first to discover MALYZ",
-  wl_lead: "Join the waitlist and be the first to hear the news, the tests and the launch.",
+  wl_h2: "Be part of the future of cleaning businesses.",
+  wl_lead: "Join the waitlist and be one of the first to discover MALYZ.",
   f_name: "Full name *",
   ph_name: "Your name",
   f_email: "Email address *",
@@ -1145,18 +1165,19 @@ pt: {
   hero_free: "Lista de espera gratuita. Sem compromisso.",
   cap1_h: "Agenda e clientes",
   cap1_p: "Todas as faxinas organizadas.",
-  cap2_h: "Financeiro",
+  cap2_h: "Controle financeiro",
   cap2_p: "Seu dinheiro sob controle.",
-  cap3_h: "Sua equipe",
+  cap3_h: "Gestão da equipe",
   cap3_p: "Escalas e pagamentos.",
-  cap4_h: "Avaliações",
-  cap4_p: "Saiba o que suas clientes acham.",
-  cap5_h: "Acompanhe sua equipe",
-  cap5_p: "Saiba quem chegou e terminou.",
-  cap6_h: "Liz, sua assistente",
-  cap6_p: "Ajuda para administrar seu negócio.",
-  cap7_h: "Localização das suas helpers ao vivo",
-  cap7_p: "Acompanhe sua equipe pelo mapa, onde estiver.",
+  cap4_h: "Avaliações das clientes",
+  cap4_p: "Acompanhe a qualidade das faxinas.",
+  cap5_h: "Localização das suas helpers ao vivo",
+  cap5_p: "Acompanhe sua equipe pelo mapa.",
+  cap6_h: "Tradução integrada",
+  cap6_p: "Converse com suas clientes em outro idioma.",
+  lizcard_eyebrow: "Conheça a Liz.",
+  lizcard_h: "Sua empresa inteira, a uma pergunta de distância.",
+  lizcard_p: "Sua assistente inteligente para administrar seu negócio.",
   video_h: "Conheça o MALYZ em 60 segundos",
   video_sub: "O filme está em produção. Entre na lista e seja das primeiras a assistir.",
   home_caption: "Sua empresa. Suas regras. Seu futuro.",
@@ -1203,8 +1224,8 @@ pt: {
   how2_p: "Ela te mostra o que precisa da sua atenção, na hora certa.",
   how3_h: "Feche a semana sabendo exatamente quanto ganhou",
   how3_p: "O que entrou, o que falta entrar e o que vai pra sua equipe — ao centavo.",
-  wl_h2: "Seja uma das primeiras a conhecer o MALYZ",
-  wl_lead: "Entre na lista de espera e receba em primeira mão as novidades, testes e o lançamento.",
+  wl_h2: "Faça parte do futuro das empresas de limpeza.",
+  wl_lead: "Entre na lista de espera e seja uma das primeiras a conhecer o MALYZ.",
   f_name: "Nome completo *",
   ph_name: "Seu nome",
   f_email: "E-mail *",
@@ -1299,18 +1320,19 @@ es: {
   hero_free: "Lista de espera gratuita. Sin compromiso.",
   cap1_h: "Agenda y clientes",
   cap1_p: "Todas tus limpiezas organizadas.",
-  cap2_h: "Finanzas",
+  cap2_h: "Control financiero",
   cap2_p: "Tu dinero bajo control.",
-  cap3_h: "Tu equipo",
+  cap3_h: "Gestión de tu equipo",
   cap3_p: "Horarios y pagos.",
   cap4_h: "Opiniones de clientes",
-  cap4_p: "Sabe lo que piensan tus clientas.",
-  cap5_h: "Estado de tu equipo",
-  cap5_p: "Sabe quién llegó y terminó.",
-  cap6_h: "Liz, tu asistente",
-  cap6_p: "Ayuda para administrar tu negocio.",
-  cap7_h: "Ubicación de tus helpers en vivo",
-  cap7_p: "Sigue a tu equipo en el mapa, donde estés.",
+  cap4_p: "Sigue la calidad de tus limpiezas.",
+  cap5_h: "Ubicación de tus helpers en vivo",
+  cap5_p: "Sigue a tu equipo en el mapa.",
+  cap6_h: "Traducción integrada",
+  cap6_p: "Conversa con tus clientes en otro idioma.",
+  lizcard_eyebrow: "Conoce a Liz.",
+  lizcard_h: "Toda tu empresa, a una pregunta de distancia.",
+  lizcard_p: "Tu asistente inteligente para administrar tu negocio.",
   video_h: "Conoce MALYZ en 60 segundos",
   video_sub: "La película está en producción. Únete a la lista y sé de las primeras en verla.",
   home_caption: "Tu empresa. Tus reglas. Tu futuro.",
@@ -1357,8 +1379,8 @@ es: {
   how2_p: "Te muestra lo que necesita tu atención, en el momento justo.",
   how3_h: "Cierra la semana sabiendo exactamente cuánto ganaste",
   how3_p: "Lo que entró, lo que falta y lo que va a tu equipo — al centavo.",
-  wl_h2: "Sé una de las primeras en conocer MALYZ",
-  wl_lead: "Únete a la lista de espera y recibe antes que nadie las novedades, las pruebas y el lanzamiento.",
+  wl_h2: "Sé parte del futuro de las empresas de limpieza.",
+  wl_lead: "Únete a la lista de espera y sé una de las primeras en conocer MALYZ.",
   f_name: "Nombre completo *",
   ph_name: "Tu nombre",
   f_email: "Correo electrónico *",
