@@ -281,6 +281,38 @@ nav.main-menu a.active::after {
 .stage-card h3 { font-size: 18px; font-weight: 800; color: var(--forest); margin-bottom: 8px; line-height: 1.32; }
 .stage-card p { font-size: 16px; color: #3C4A43; line-height: 1.55; }
 
+/* ---------- Diferenciais comprovados (v3.3) ---------- */
+.proof { padding: 72px 0 8px; text-align: center; }
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 38px; text-align: left; }
+.diff-card { background: var(--white); border: 1px solid var(--tint-2); border-radius: 24px; padding: 32px 30px; }
+.diff-card > .ic { width: 40px; height: 40px; color: var(--forest); margin-bottom: 14px; }
+.diff-card .tag {
+  display: block;
+  font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--natural); margin-bottom: 8px;
+}
+.diff-card h3 { font-size: 20px; font-weight: 800; color: var(--forest); line-height: 1.3; margin-bottom: 10px; }
+.diff-card p { font-size: 16.5px; line-height: 1.55; color: #3C4A43; }
+.stars { display: flex; gap: 5px; margin: 20px 0 4px; }
+.stars svg { width: 27px; height: 27px; color: var(--natural); }
+.diff-list { list-style: none; margin-top: 14px; }
+.diff-list li {
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 16px; line-height: 1.5; padding: 10px 0; color: var(--ink);
+}
+.diff-list li + li { border-top: 1px solid rgba(25,77,53,.09); }
+.diff-list .ic { width: 20px; height: 20px; margin-top: 2px; color: var(--natural); stroke-width: 2.4; }
+.status-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 4px; }
+.status-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--cream-2); border: 1px solid #EFE9DC; border-radius: 999px;
+  padding: 9px 15px; font-weight: 700; font-size: 14.5px; color: var(--ink); white-space: nowrap;
+}
+.status-chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--natural); flex: none; }
+.status-chip .dot.done { background: #93A496; }
+.status-arrow { color: #93A496; font-weight: 800; }
+.diff-note { font-size: 14.5px; color: #71806F; margin-top: 14px; line-height: 1.5; }
+
 /* ---------- CTA do meio da página ---------- */
 .mid-cta { padding: 60px 0 8px; text-align: center; }
 .mid-cta p { font-size: clamp(20px, 2.6vw, 26px); font-weight: 800; color: var(--deep); margin-bottom: 24px; line-height: 1.35; }
@@ -414,7 +446,8 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
   .wl-card { grid-template-columns: 1fr; padding: 34px 24px; gap: 30px; border-radius: 26px; }
   .trust-grid { grid-template-columns: 1fr; gap: 24px; }
   .footer-social { margin-left: 0; }
-  .benefits, .how, .liz, .why, .waitlist, .problem, .stages, .mid-cta { padding-top: 52px; }
+  .benefits, .how, .liz, .why, .waitlist, .problem, .stages, .proof, .mid-cta { padding-top: 52px; }
+  .diff-grid { grid-template-columns: 1fr; }
   .stages-grid { grid-template-columns: 1fr; }
   .liz-spark { right: -30px; }
   .desire-grid { grid-template-columns: 1fr; }
@@ -607,6 +640,48 @@ footer .f-legal { width: 100%; font-size: 13px; color: #71806F; margin-top: 14px
         <svg class="ic" viewBox="0 0 24 24"><path d="M3.5 8l4.7 3.8L12 5l3.8 6.8L20.5 8 19.3 17.5H4.7L3.5 8z"/><path d="M5 20.5h14"/></svg>
         <h3 data-i18n="stage4_q">Quer crescer e parar de limpar?</h3>
         <p data-i18n="stage4_p">Construa uma empresa que você possa administrar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS COMPROVADOS (v3.3) -->
+  <section class="proof wrap" id="diferenciais">
+    <h2 class="section-h2" data-i18n="diff_h2">Você administra. Sem precisar estar em todas as faxinas.</h2>
+    <div class="diff-grid">
+      <div class="diff-card" id="diff-reviews">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8L12 3.6z"/></svg>
+        <span class="tag" data-i18n="rev_tag">Qualidade</span>
+        <h3 data-i18n="rev_h">Avaliação das clientes</h3>
+        <p data-i18n="rev_p">Saiba como suas clientes avaliam os serviços, acompanhe a qualidade das faxinas e identifique problemas antes de perder uma cliente.</p>
+        <div class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8L12 3.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8L12 3.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8L12 3.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8L12 3.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8L12 3.6z"/></svg>
+        </div>
+        <!-- PENDING SWAP (v3.3): quando houver captura válida da Central de Avaliações
+             (a de comercial-stage1/captures/cap-avaliacoes.png é, na verdade, a tela
+             inicial — md5 idêntico ao das demais), trocar o tratamento tipográfico
+             acima por <div class="phone-static"><img src="assets/app-avaliacoes.png">. -->
+        <ul class="diff-list">
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><span data-i18n="rev_b1">Média da empresa e avaliações por cliente e por helper, num lugar só: a Central de Avaliações.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><span data-i18n="rev_b2">Reclamação aparece em destaque — você resolve antes de virar uma cliente perdida.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><span data-i18n="rev_b3">A Liz prepara a resposta pra você aprovar e enviar.</span></li>
+        </ul>
+      </div>
+      <div class="diff-card" id="diff-team">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2.3.3 3.6 1.9 4 4.3"/></svg>
+        <span class="tag" data-i18n="team_tag">Equipe</span>
+        <h3 data-i18n="team_h">Acompanhe cada faxina da sua equipe</h3>
+        <p data-i18n="team_p">Acompanhe sua equipe sem mandar mensagens o dia inteiro: saiba quem está a caminho, quem chegou, quem está trabalhando e quem terminou cada faxina.</p>
+        <div class="status-flow" aria-hidden="true">
+          <span class="status-chip"><span class="dot"></span><span data-i18n="chip_way">A caminho</span></span><span class="status-arrow">→</span>
+          <span class="status-chip"><span class="dot"></span><span data-i18n="chip_arr">Chegou</span></span><span class="status-arrow">→</span>
+          <span class="status-chip"><span class="dot"></span><span data-i18n="chip_work">Em andamento</span></span><span class="status-arrow">→</span>
+          <span class="status-chip"><span class="dot done"></span><span data-i18n="chip_done">Terminou</span></span>
+        </div>
+        <p class="diff-note" data-i18n="team_note">Check-in e check-out ficam registrados com o horário em cada faxina.</p>
       </div>
     </div>
   </section>
@@ -823,6 +898,21 @@ en: {
   stage3_p: "Track your services, payments and results.",
   stage4_q: "Want to grow and stop cleaning?",
   stage4_p: "Build a business you can run.",
+  diff_h2: "You run the business. Without being at every cleaning.",
+  rev_tag: "Quality",
+  rev_h: "Client ratings",
+  rev_p: "See how your clients rate your services, keep an eye on the quality of every cleaning and spot problems before you lose a client.",
+  rev_b1: "Your company average and ratings by client and by helper, all in one place: the Ratings Center.",
+  rev_b2: "A complaint shows up front and center — you fix it before it becomes a lost client.",
+  rev_b3: "Liz drafts the reply for you to approve and send.",
+  team_tag: "Team",
+  team_h: "Follow every cleaning your team does",
+  team_p: "Follow your team without messaging all day long: see who is on the way, who arrived, who is working and who finished each cleaning.",
+  team_note: "Check-in and check-out are recorded with the time on every cleaning.",
+  chip_way: "On the way",
+  chip_arr: "Arrived",
+  chip_work: "Working",
+  chip_done: "Finished",
   midcta_text: "Ready to truly organize your business?",
   sticky_text: "Join the MALYZ waitlist",
   sticky_btn: "Join the list",
@@ -945,6 +1035,21 @@ pt: {
   stage3_p: "Acompanhe seus serviços, pagamentos e resultados.",
   stage4_q: "Quer crescer e parar de limpar?",
   stage4_p: "Construa uma empresa que você possa administrar.",
+  diff_h2: "Você administra. Sem precisar estar em todas as faxinas.",
+  rev_tag: "Qualidade",
+  rev_h: "Avaliação das clientes",
+  rev_p: "Saiba como suas clientes avaliam os serviços, acompanhe a qualidade das faxinas e identifique problemas antes de perder uma cliente.",
+  rev_b1: "Média da empresa e avaliações por cliente e por helper, num lugar só: a Central de Avaliações.",
+  rev_b2: "Reclamação aparece em destaque — você resolve antes de virar uma cliente perdida.",
+  rev_b3: "A Liz prepara a resposta pra você aprovar e enviar.",
+  team_tag: "Equipe",
+  team_h: "Acompanhe cada faxina da sua equipe",
+  team_p: "Acompanhe sua equipe sem mandar mensagens o dia inteiro: saiba quem está a caminho, quem chegou, quem está trabalhando e quem terminou cada faxina.",
+  team_note: "Check-in e check-out ficam registrados com o horário em cada faxina.",
+  chip_way: "A caminho",
+  chip_arr: "Chegou",
+  chip_work: "Em andamento",
+  chip_done: "Terminou",
   midcta_text: "Pronta para organizar sua empresa de verdade?",
   sticky_text: "Entre para a lista de espera do MALYZ",
   sticky_btn: "Entrar na lista",
@@ -1067,6 +1172,21 @@ es: {
   stage3_p: "Sigue tus servicios, pagos y resultados.",
   stage4_q: "¿Quieres crecer y dejar de limpiar?",
   stage4_p: "Construye una empresa que puedas administrar.",
+  diff_h2: "Tú administras. Sin tener que estar en todas las limpiezas.",
+  rev_tag: "Calidad",
+  rev_h: "Evaluación de las clientas",
+  rev_p: "Conoce cómo tus clientas evalúan los servicios, sigue la calidad de las limpiezas e identifica problemas antes de perder una clienta.",
+  rev_b1: "El promedio de tu empresa y las evaluaciones por clienta y por helper, en un solo lugar: la Central de Evaluaciones.",
+  rev_b2: "Una queja aparece destacada: la resuelves antes de que se convierta en una clienta perdida.",
+  rev_b3: "Liz prepara la respuesta para que la apruebes y la envíes.",
+  team_tag: "Equipo",
+  team_h: "Sigue cada limpieza de tu equipo",
+  team_p: "Sigue a tu equipo sin enviar mensajes todo el día: entérate de quién está en camino, quién llegó, quién está trabajando y quién terminó cada limpieza.",
+  team_note: "La entrada y la salida quedan registradas con la hora en cada limpieza.",
+  chip_way: "En camino",
+  chip_arr: "Llegó",
+  chip_work: "Trabajando",
+  chip_done: "Terminó",
   midcta_text: "¿Lista para organizar tu empresa de verdad?",
   sticky_text: "Únete a la lista de espera de MALYZ",
   sticky_btn: "Unirme a la lista",
